@@ -1,0 +1,7 @@
+# Reflection Report: Procedural vs. Module Pattern
+
+Refactoring the shopping cart from a procedural script into the Module Pattern brought a few practical challenges. In the procedural version, relying on a global `cart` array made it easy to write quick functions, but it exposed internal state so any outside code could accidentally overwrite or mutate `cart` directly. Moving the data inside an IIFE closure required deciding which operations should stay private and which methods should be returned in the public API, while keeping the output format and behavior identical.
+
+Using the Module Pattern improved the code by encapsulating the cart state and grouping all related actions under `CartModule`. Instead of scattering standalone functions and global variables across the scope, everything now lives in one clear namespace. This makes the code cleaner to read, safer from accidental state corruption, and easier to extend later—for example, adding discounts, stock checks, or persistence without cluttering the global scope.
+
+In practice, procedural code is fine for small scripts, quick prototypes, or simple one-off tasks where state is minimal and short-lived. I would choose a design pattern over procedural code when building larger applications, working with a team, managing shared or sensitive state, or expecting requirements to grow over time where modularity, encapsulation, and maintainability matter most.
